@@ -1,6 +1,7 @@
 import express from "express";
-import errorHandler from "../middlewares/error-handler";
 import cors from "cors";
+import errorHandler from "../middlewares/error-handler.js";
+import categories from "../modules/category/category-route.js";
 
 const createServer = () => {
     const app = express();
@@ -11,7 +12,7 @@ const createServer = () => {
     }))
 
     // route
-
+    app.use(categories);
     app.use(errorHandler);
 
     return app;

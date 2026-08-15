@@ -1,4 +1,4 @@
-import { ClientError } from "../exceptions/index.js";
+import ClientError from "../exceptions/ClientError.js";
 import response from "../utils/response.js";
 
 const errorHandler = (err, req, res, next) => {
