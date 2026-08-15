@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-Pastikan sudah terinstall:
+Make sure the following are installed:
 
 * Node.js
 * npm
@@ -12,55 +12,55 @@ Pastikan sudah terinstall:
 
 ### 1. Install Dependencies
 
-Setelah pertama kali membuka atau melakukan clone project, jalankan:
+After opening or cloning the project for the first time, run:
 
 ```bash
 npm install
 ```
 
-### 2. Setup PostgreSQL
+### 2. Set Up PostgreSQL
 
-Pastikan PostgreSQL sudah terinstall dan sedang berjalan.
+Make sure PostgreSQL is installed and running.
 
-Buat database PostgreSQL untuk project ini, kemudian buat file `.env` pada root project.
+Create a PostgreSQL database for this project, then create a `.env` file in the project root.
 
-Contoh:
+Example:
 
 ```env
-DATABASE_URL="postgresql://username:password@localhost:5432/nama_database"
+DATABASE_URL="postgresql://username:password@localhost:5432/database_name"
 ```
 
-Sesuaikan `username`, `password`, dan `nama_database` dengan konfigurasi PostgreSQL di komputer masing-masing.
+Replace `username`, `password`, and `database_name` with your PostgreSQL configuration.
 
-### 3. Setup Database
+### 3. Set Up the Database
 
-Pastikan folder `prisma/migrations` sudah tersedia di dalam project.
+Make sure the `prisma/migrations` folder is available in the project.
 
-Jalankan:
+Run:
 
 ```bash
 npx prisma migrate deploy
 ```
 
-Perintah ini akan menerapkan migration yang sudah tersedia di repository ke database PostgreSQL.
+This command applies the existing migrations from the repository to the PostgreSQL database.
 
-> **Jangan menjalankan `npx prisma migrate dev` saat pertama kali melakukan setup project.**
+> **Do not run `npx prisma migrate dev` during the initial project setup.**
 >
-> `migrate dev` digunakan ketika melakukan perubahan pada `schema.prisma` dan ingin membuat migration baru.
+> `migrate dev` is used when you make changes to `schema.prisma` and want to create a new migration.
 
 ### 4. Generate Prisma Client
 
-Jalankan:
+Run:
 
 ```bash
 npx prisma generate
 ```
 
-Perintah ini akan membuat Prisma Client berdasarkan `schema.prisma`.
+This command generates the Prisma Client based on `schema.prisma`.
 
-### 5. Jalankan Project
+### 5. Run the Project
 
-Setelah semua setup selesai, jalankan:
+After completing all setup steps, run:
 
 ```bash
 npm run start-dev
@@ -68,7 +68,7 @@ npm run start-dev
 
 ## Quick Setup
 
-Jika PostgreSQL dan database sudah siap, jalankan:
+If PostgreSQL and the database are already configured, run:
 
 ```bash
 npm install
