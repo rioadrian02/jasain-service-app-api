@@ -1,4 +1,4 @@
-const responseJson = (res, statusCode, message, data) => {
+const response = (res, statusCode, message, data) => {
     res.setHeader("Content-Type", "application/json");
 
     return res.status(statusCode).json({
@@ -10,4 +10,4 @@ const responseJson = (res, statusCode, message, data) => {
 
 }
 
-export default responseJson;
+export default response;
