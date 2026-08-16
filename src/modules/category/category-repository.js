@@ -13,10 +13,6 @@ class CategoryRepository {
             }
         });
 
-        if(!category) {
-            throw new NotFoundError(`Category was not found!`);
-        }
-
         return category;
     }
 }

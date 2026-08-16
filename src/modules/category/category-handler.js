@@ -25,6 +25,10 @@ class CategoryHandler {
 
             const category = await this._categoryRepository.findById(id);
 
+            if(!category) {
+                throw new NotFoundError(`Category was not found!`);
+            }
+
             return response(res, 200, "Category was found!", category);
         } catch(error) {
             next(error);
