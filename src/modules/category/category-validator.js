@@ -1,8 +1,8 @@
 import Joi from "joi";
 
-const CategoryPayloadSchema = Joi.object({
+const categoryPayloadSchema = Joi.object({
     name: Joi.string().max(256).required(),
     description: Joi.string()
 });
 
-export { CategoryPayloadSchema }
+export { categoryPayloadSchema }
