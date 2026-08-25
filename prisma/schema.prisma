@@ -23,6 +23,7 @@ enum OrderStatus {
   accepted
   on_the_way
   progress
+  delivery
   completed
   rejected
   cancelled
