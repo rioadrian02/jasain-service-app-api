@@ -5,7 +5,7 @@ const response = (res, statusCode, message, data) => {
         code: statusCode,
         status: statusCode < 400 ? "success" : "fail",
         message,
-        data
+        data 
     });
 
 }

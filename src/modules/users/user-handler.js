@@ -3,7 +3,6 @@ import UserRepository from "./user-repository.js";
 import InvariantError from "../../exceptions/InvariantError.js";
 import NotFoundError from "../../exceptions/NotFoundError.js";
 import bcrypt from "bcrypt";
-import response from "../../utils/response.js";
 
 class UserHandler {
     _userRepository;
@@ -41,7 +40,7 @@ class UserHandler {
 
     async postUser(req, res, next) {
         try {
-            const { name, email, phone, password, role, address } = req.valiudated;
+            const { name, email, phone, password, role, address } = req.validated;
 
             // cek apakah email sudah digunakan
             const isExist = await this._userRepository.verifyEmail(email);

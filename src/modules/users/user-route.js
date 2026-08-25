@@ -5,10 +5,10 @@
 
     const router = Router();
 
-    router.get("/user", userHandler.getUser);
-    router.get("/user/:id", userHandler.getUser);
-    router.post("/user", validateBody(userPayloadSchema), userHandler.postUser);
-    router.put("/user", userHandler.putUser);
-    router.delete("/user", userHandler.deleteUser);
+    router.get("/users", userHandler.getUser);
+    router.get("/users/:id", userHandler.getUser);
+    router.post("/users", validateBody(userPayloadSchema), userHandler.postUser);
+    router.put("/users", userHandler.putUser);
+    router.delete("/users", userHandler.deleteUser);
 
     export default router;
