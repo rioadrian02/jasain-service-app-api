@@ -30,6 +30,16 @@ enum OrderStatus {
   expired
 }
 
+model Authentication {
+  id          String          @id @default(cuid())
+  token       String          @unique
+  userId      String          @unique @db.VarChar(256) @map("user_id")
+
+  user        User            @relation(fields: [userId], references: [id], onDelete: Cascade)     
+
+  @@map("authentications")
+}
+
 model User {
   id          String          @id @default(cuid())
   name        String          @db.VarChar(256)
@@ -44,6 +54,7 @@ model User {
 
   provider    Provider?
   orders      Order[]
+  authentications  Authentication?
 
   @@map("users")
 }

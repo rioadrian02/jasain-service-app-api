@@ -10,16 +10,8 @@ class UserHandler {
     constructor() {
         this._userRepository = new UserRepository();
 
-        this.getUsers = this.getUsers.bind(this);
         this.getUser = this.getUser.bind(this);
         this.postUser = this.postUser.bind(this);
-        this.putUser = this.putUser.bind(this);
-        this.deleteUser = this.deleteUser.bind(this);
-    }
-
-    async getUsers(req, res, next) {
-
-
     }
 
     async getUser(req, res, next) {
@@ -60,16 +52,6 @@ class UserHandler {
         } catch(error) {
             next(error);
         }
-
-
-    }
-
-    async putUser(req, res, next) {
-
-    }
-
-    async deleteUser(req, res, next) {
-
     }
 }
 

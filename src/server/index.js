@@ -3,6 +3,7 @@ import cors from "cors";
 import errorHandler from "../middlewares/error-handler.js";
 import categories from "../modules/category/category-route.js";
 import users from '../modules/users/user-route.js';
+import authentications from "../modules/authentication/authentication-route.js";
 
 const createServer = () => {
     const app = express();
@@ -13,8 +14,9 @@ const createServer = () => {
     }))
 
     // route
-    app.use(categories);
-    app.use(users);
+    app.use("/categories", categories);
+    app.use("/users", users);
+    app.use("/authentications", authentications);
 
     app.use(errorHandler);
 

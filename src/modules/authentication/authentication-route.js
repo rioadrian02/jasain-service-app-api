@@ -1,0 +1,11 @@
+import { Router } from 'express';
+import authenticationHandler from './authentication-handler.js';
+import { validateBody } from '../../middlewares/validation.js';
+import { loginPayloadSchema } from './authentication-validator.js';
+
+const router = Router();
+
+router.post('', validateBody(loginPayloadSchema), authenticationHandler.login);
+
+export default router;
+

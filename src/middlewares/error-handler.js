@@ -11,7 +11,7 @@ const errorHandler = (err, req, res, next) => {
     }
 
     const status = err.statusCode || err.status || 500;
-    const message = err.message || "Internal Server Error";
+    const message = "Internal Server Error";
 
     console.error('Unhandled Error: ', err);
     return response(res, status, message, undefined);
