@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import InvariantError from '../exceptions/InvariantError.js';
 
 class TokenManager {
     generateAccessToken(payload) {
@@ -7,6 +8,16 @@ class TokenManager {
 
     generateRefreshToken(payload) {
         return jwt.sign(payload, process.env.REFRESH_TOKEN_KEY);
+    }
+
+    verify(accessToken) {
+        try {
+            const payload = jwt.verify(accessToken, process.env.ACCESS_TOKEN_KEY);
+            return payload;
+        } catch(error) {
+            console.log(error);
+            throw new InvariantError('Access token is not valid');
+        }
     }
 }
 
