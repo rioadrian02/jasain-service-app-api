@@ -2,8 +2,10 @@ import prisma from "../../config/prisma.js";
 import NotFoundError from "../../exceptions/NotFoundError.js";
 
 class CategoryRepository {
-    async getAll () {
+    async getCategories () {
+        const categories = await prisma.category.findMany();
 
+        return categories?? [];
     }
 
     async findById(id) {
