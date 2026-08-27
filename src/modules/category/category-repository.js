@@ -1,5 +1,4 @@
 import prisma from "../../config/prisma.js";
-import NotFoundError from "../../exceptions/NotFoundError.js";
 
 class CategoryRepository {
     async getCategories () {
@@ -12,6 +11,33 @@ class CategoryRepository {
         const category = await prisma.category.findFirst({
             where:{
                 id
+            }
+        });
+
+        return category;
+    }
+
+    async verifyCategory(name) {
+        const category = await prisma.category.findFirst({
+            where: {
+                name
+            },
+            select: {
+                id: true
+            }
+        });
+
+        return category;
+    }
+
+    async addCategory(name, description) {
+        const category = await prisma.category.create({
+            data: {
+                name,
+                description
+            },
+            select: {
+                id: true
             }
         });
 

@@ -1,8 +1,11 @@
-    import { Router } from "express";
-    import categoryHandler from "./category-handler.js";
+import { Router } from "express";
+import categoryHandler from "./category-handler.js";
+import { validateBody } from "../../middlewares/validation.js";
+import { categoryPayloadSchema } from "./category-validator.js";
 
-    const router = Router();
+const router = Router();
 
-    router.get("/categories", categoryHandler.getCategories);
+router.get("", categoryHandler.getCategories);
+router.post("", validateBody(categoryPayloadSchema), categoryHandler.postCategory);
 
-    export default router;
+export default router;
