@@ -4,6 +4,7 @@ import errorHandler from "../middlewares/error-handler.js";
 import categories from "../modules/category/category-route.js";
 import users from '../modules/users/user-route.js';
 import authentications from "../modules/authentication/authentication-route.js";
+import services from "../modules/services/service-route.js";
 
 const createServer = () => {
     const app = express();
@@ -15,6 +16,7 @@ const createServer = () => {
 
     // route
     app.use("/categories", categories);
+    app.use("/services", services);
     app.use("/users", users);
     app.use("/authentications", authentications);
 
