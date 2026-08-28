@@ -19,7 +19,6 @@ const createServer = () => {
     app.use("/services", services);
     app.use("/users", users);
     app.use("/authentications", authentications);
-
     app.use(errorHandler);
 
     return app;

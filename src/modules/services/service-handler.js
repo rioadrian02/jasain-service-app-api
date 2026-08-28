@@ -9,15 +9,19 @@ class ServiceHandler {
     }
 
     async getServices(req, res, next) {
-        // ambil nilai category id dari req.params
-        const { categoryId } = req.params;
+        try {
+            // ambil nilai category id dari req.params
+            const { categoryId } = req.params;
 
-        // jika category id ada, ambil data services berdasarkan category id
-        // jika tidak ada,ambil semua data services
-        const services = await this._serviceRepository.getServices(categoryId);
+            // jika category id ada, ambil data services berdasarkan category id
+            // jika tidak ada,ambil semua data services
+            const services = await this._serviceRepository.getServices(categoryId);
 
-        // kembalikan datanya
-        return response(res, 200, "", services);
+            // kembalikan datanya
+            return response(res, 200, "", services);
+        } catch(error) {
+            next(error)
+        }
     }
 }
 
