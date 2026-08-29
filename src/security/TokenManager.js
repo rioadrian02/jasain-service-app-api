@@ -3,11 +3,15 @@ import InvariantError from '../exceptions/InvariantError.js';
 
 class TokenManager {
     generateAccessToken(payload) {
-        return jwt.sign(payload, process.env.ACCESS_TOKEN_KEY);
+        return jwt.sign(payload, process.env.ACCESS_TOKEN_KEY, {
+            expiresIn: '15m'
+        });
     }
 
     generateRefreshToken(payload) {
-        return jwt.sign(payload, process.env.REFRESH_TOKEN_KEY);
+        return jwt.sign(payload, process.env.REFRESH_TOKEN_KEY, {
+            expiresIn: '7d'
+        });
     }
 
     verify(accessToken) {
