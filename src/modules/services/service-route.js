@@ -6,7 +6,8 @@ import { servicePayloadSchema } from './service-validator.js';
 
 const router = Router();
 
-router.get('/{:categoryId}', authentication, serviceHandler.getServices);
+router.get('', authentication, serviceHandler.getServices);
 router.post('', authentication, validateBody(servicePayloadSchema), serviceHandler.postServices);
+router.delete('/:serviceId', authentication, serviceHandler.deleteService);
 
 export default router;

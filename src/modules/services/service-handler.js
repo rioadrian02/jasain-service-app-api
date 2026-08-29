@@ -10,16 +10,12 @@ class ServiceHandler {
 
         this.getServices = this.getServices.bind(this);
         this.postServices = this.postServices.bind(this);
+        this.deleteService = this.deleteService.bind(this);
     }
 
     async getServices(req, res, next) {
         try {
-            // ambil nilai category id dari req.params
-            const { categoryId } = req.params;
-
-            // jika category id ada, ambil data services berdasarkan category id
-            // jika tidak ada,ambil semua data services
-            const services = await this._serviceRepository.getServices(categoryId);
+            const services = await this._serviceRepository.getServices();
 
             // kembalikan datanya
             return response(res, 200, "", services);
@@ -44,6 +40,27 @@ class ServiceHandler {
 
             // return
             return response(res, 201, "Service successfully created!", service);
+        } catch(error) {
+            next(error)
+        }
+    }
+
+    async deleteService(req, res, next) {
+        try {
+            const { serviceId } = req.params;
+
+            // validasi ID apakah ada
+            const isServiceExists = await this._serviceRepository.findById(serviceId);
+
+            // kalau tidak, return error
+            if(!isServiceExists) {
+                throw new NotFoundError("Service id not found");
+            }
+            // kalau ada hapus dta
+            await this._serviceRepository.deleteService(serviceId);
+
+            // return
+            return response(res, 201, "Service successfully deleted!", null);
         } catch(error) {
             next(error)
         }

@@ -1,16 +1,19 @@
 import prisma from '../../config/prisma.js';
 
 class ServiceRepository {
-    async getServices(categoryId = null) {
-        if(categoryId) {
-            return await prisma.service.findMany({
+    async getServices() {
+        const categories = await prisma.service.findMany();
+        return categories;
+    }
+
+    async findById(serviceId) {
+        const category = await prisma.service.findFirst({
                 where: {
-                    categoryId
+                    id: serviceId
                 }
             });
-        }
 
-        return await prisma.service.findMany();
+        return category;
     }
 
     async addService(categoryId, name, description, price) {
@@ -27,6 +30,14 @@ class ServiceRepository {
         });
 
         return service;
+    }
+
+    async deleteService(categoryId) {
+        await prisma.service.delete({
+            where: {
+                id: categoryId
+            }
+        });
     }
 }
 
