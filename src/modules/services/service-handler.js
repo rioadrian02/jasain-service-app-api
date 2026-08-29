@@ -9,6 +9,7 @@ class ServiceHandler {
         this._categoryRepository = new CategoryRepository();
 
         this.getServices = this.getServices.bind(this);
+        this.getService = this.getService.bind(this);
         this.postServices = this.postServices.bind(this);
         this.putService = this.putService.bind(this);
         this.deleteService = this.deleteService.bind(this);
@@ -20,6 +21,26 @@ class ServiceHandler {
 
             // kembalikan datanya
             return response(res, 200, "", services);
+        } catch(error) {
+            next(error)
+        }
+    }
+
+    async getService(req, res, next) {
+        try {
+            const { serviceId } = req.params; 
+
+            // validasi category ID apakah ada
+            const isServiceExist = await this._serviceRepository.findById(serviceId);
+
+            if(!isServiceExist) {
+                throw new NotFoundError("Service id not found");
+            }
+
+            const service = await this._serviceRepository.findById(serviceId);
+
+            // kembalikan datanya
+            return response(res, 200, "", service);
         } catch(error) {
             next(error)
         }
