@@ -58,6 +58,15 @@ class CategoryRepository {
 
         return category;
     }
+
+    async deleteCategory(categoryId) {
+        await prisma.category.delete({
+            where: {
+                id: categoryId,
+            },
+            
+        });
+    }
 }
 
 export default CategoryRepository;

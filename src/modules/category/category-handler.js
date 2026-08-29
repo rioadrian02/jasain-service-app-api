@@ -10,8 +10,10 @@ class CategoryHandler {
         this._categoryRepository = new CategoryRepository();
 
         this.getCategories = this.getCategories.bind(this);
+        this.getCategory = this.getCategory.bind(this);
         this.postCategory = this.postCategory.bind(this);
         this.putCategory = this.putCategory.bind(this);
+        this.deleteCategory = this.deleteCategory.bind(this);
     }
 
     async getCategories(req, res, next) {
@@ -19,6 +21,24 @@ class CategoryHandler {
             const categories = await this._categoryRepository.getCategories();
 
             return response(res, 200, "", categories);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async getCategory(req, res, next) {
+        try {
+            const { categoryId } = req.params;
+
+            const category = await this._categoryRepository.findById(categoryId);
+
+            const isExists = await this._categoryRepository.findById(categoryId);
+
+            if(!isExists) {
+                throw new NotFoundError("Category Id not found!");
+            }
+
+            return response(res, 200, "", category);
         } catch(error) {
             next(error);
         }
@@ -56,6 +76,24 @@ class CategoryHandler {
             const category = await this._categoryRepository.editCategory(categoryId, name, description, isActive);
 
             return response(res, 200, "Category succesfully udpdated", category);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async deleteCategory(req, res, next) {
+        try {
+            const { categoryId } = req.params;
+
+            const isExists = await this._categoryRepository.findById(categoryId);
+
+            if(!isExists) {
+                throw new NotFoundError("Category Id not found!");
+            }
+
+            await this._categoryRepository.deleteCategory(categoryId);
+
+            return response(res, 200, "Category succesfully deleted", null);
         } catch(error) {
             next(error);
         }

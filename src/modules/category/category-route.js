@@ -7,7 +7,10 @@ import authentication from "../../middlewares/authentication.js";
 const router = Router();
 
 router.get("", authentication, categoryHandler.getCategories);
+router.get("/:categoryId", authentication, categoryHandler.getCategory);
 router.post("", authentication, validateBody(categoryPayloadSchema), categoryHandler.postCategory);
 router.put("/:categoryId", authentication, validateBody(categoryPayloadSchema), categoryHandler.putCategory);
+router.delete("/:categoryId", authentication, categoryHandler.deleteCategory);
+
 
 export default router;
