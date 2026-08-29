@@ -43,6 +43,21 @@ class CategoryRepository {
 
         return category;
     }
+
+    async editCategory(categoryId, name, description, isActive) {
+        const category = await prisma.category.update({
+            where: {
+                id: categoryId,
+            },
+            data: {
+                name,
+                description,
+                isActive
+            }
+        });
+
+        return category;
+    }
 }
 
 export default CategoryRepository;

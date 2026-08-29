@@ -8,5 +8,6 @@ const router = Router();
 
 router.get("", authentication, categoryHandler.getCategories);
 router.post("", authentication, validateBody(categoryPayloadSchema), categoryHandler.postCategory);
+router.put("/:categoryId", authentication, validateBody(categoryPayloadSchema), categoryHandler.putCategory);
 
 export default router;

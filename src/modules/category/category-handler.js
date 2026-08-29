@@ -1,4 +1,5 @@
 import InvariantError from "../../exceptions/InvariantError.js";
+import NotFoundError from "../../exceptions/NotFoundError.js";
 import response from "../../utils/response.js";
 import CategoryRepository from "./category-repository.js";
 
@@ -10,6 +11,7 @@ class CategoryHandler {
 
         this.getCategories = this.getCategories.bind(this);
         this.postCategory = this.postCategory.bind(this);
+        this.putCategory = this.putCategory.bind(this);
     }
 
     async getCategories(req, res, next) {
@@ -35,6 +37,25 @@ class CategoryHandler {
             const categoryId = await this._categoryRepository.addCategory(name, description);
 
             return response(res, 201, "Category successfully added", categoryId);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async putCategory(req, res, next) {
+        try {
+            const { name, description, isActive } = req.validated;
+            const { categoryId } = req.params;
+
+            const isExists = await this._categoryRepository.findById(categoryId);
+
+            if(!isExists) {
+                throw new NotFoundError("Category Id not found!");
+            }
+
+            const category = await this._categoryRepository.editCategory(categoryId, name, description, isActive);
+
+            return response(res, 200, "Category succesfully udpdated", category);
         } catch(error) {
             next(error);
         }
