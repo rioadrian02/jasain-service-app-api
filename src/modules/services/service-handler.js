@@ -10,6 +10,7 @@ class ServiceHandler {
 
         this.getServices = this.getServices.bind(this);
         this.postServices = this.postServices.bind(this);
+        this.putService = this.putService.bind(this);
         this.deleteService = this.deleteService.bind(this);
     }
 
@@ -37,6 +38,36 @@ class ServiceHandler {
             }
             // kalau ada simpan dta
             const service = await this._serviceRepository.addService(categoryId, name, description, price);
+
+            // return
+            return response(res, 201, "Service successfully created!", service);
+        } catch(error) {
+            next(error)
+        }
+    }
+
+    async putService(req, res, next) {
+        try {
+            const { serviceId } = req.params; 
+            const { categoryId, name, description, price, isActive } = req.validated;
+
+            // validasi category ID apakah ada
+            const isServiceExist = await this._serviceRepository.findById(serviceId);
+
+            if(!isServiceExist) {
+                throw new NotFoundError("Service id not found");
+            }
+
+            // validasi ID apakah ada
+            const isCategoryExist = await this._categoryRepository.findById(categoryId);
+
+            // kalau tidak, return error
+            if(!isCategoryExist) {
+                throw new NotFoundError("Category id not found");
+            }
+
+            // kalau ada simpan dta
+            const service = await this._serviceRepository.editService(serviceId, categoryId, name, description, price, isActive);
 
             // return
             return response(res, 201, "Service successfully created!", service);

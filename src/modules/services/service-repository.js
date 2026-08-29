@@ -32,6 +32,23 @@ class ServiceRepository {
         return service;
     }
 
+    async editService(serviceId, categoryId, name, description, price, isActive) {
+        const service = await prisma.service.update({
+            where: {
+                id: serviceId
+            },
+            data: {
+                categoryId,
+                name,
+                description,
+                price,
+                isActive
+            }
+        });
+
+        return service;
+    }
+
     async deleteService(categoryId) {
         await prisma.service.delete({
             where: {
