@@ -15,6 +15,25 @@ class AuthenticationRepository {
             }
         });
     }
+
+    async checkAvailabilityToken(token) {
+        return await prisma.authentication.findFirst({
+            where: {
+                token
+            },
+            select: {
+                token: true
+            }
+        });
+    }
+
+    async deleteRefreshToken(token) {
+        await prisma.authentication.delete({
+            where: {
+                token
+            }
+        });
+    }
 }
 
 

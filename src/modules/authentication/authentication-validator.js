@@ -5,4 +5,8 @@ const loginPayloadSchema = Joi.object({
     password: Joi.string().min(8).max(256).required(),
 });
 
-export { loginPayloadSchema }
+const refreshAccessTokenPayloadSchema = Joi.object({
+    refreshToken: Joi.string().required(),
+});
+
+export { loginPayloadSchema, refreshAccessTokenPayloadSchema }
