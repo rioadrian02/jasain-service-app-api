@@ -14,6 +14,20 @@ class UserHandler {
         this.postUser = this.postUser.bind(this);
     }
 
+    async getUsers(req, res, next) {
+        try {
+            const user = await this._userRepository.getUsers;
+
+            if(!user) {
+                throw new NotFoundError(`User was not found!`);
+            }
+
+            return response(res, 200, "User was found!", user);
+        } catch(error) {
+            next(error);
+        }
+    }
+
     async getUser(req, res, next) {
         try {
             const { id } = req.params;

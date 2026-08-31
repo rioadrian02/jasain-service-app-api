@@ -6,7 +6,7 @@ import authentication from "../../middlewares/authentication.js";
 
 const router = Router();
 
-router.get("", authentication, userHandler.getUser);
+router.get("", authentication, userHandler.getUsers);
 router.get("/:id", authentication, userHandler.getUser);
 router.post("", validateBody(userPayloadSchema), userHandler.postUser);
 
