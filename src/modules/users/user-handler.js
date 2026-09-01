@@ -13,6 +13,7 @@ class UserHandler {
         this.getUsers = this.getUsers.bind(this);
         this.getUser = this.getUser.bind(this);
         this.postUser = this.postUser.bind(this);
+        this.deleteUser = this.deleteUser.bind(this);
     }
 
     async getUsers(req, res, next) {
@@ -60,6 +61,24 @@ class UserHandler {
             const user = await this._userRepository.createUser({ name, email, phone, password: hashedPassword, role, address: address ?? null});
 
             return response(res, 201, "User successfully created", user);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async deleteUser(req, res, next) {
+        try {
+            const { id } = req.params;
+
+            const isExist = await this._userRepository.findById(id);
+
+            if(!isExist) {
+                throw new NotFoundError("User not found!");
+            }
+
+            await this._userRepository.deleteUser(id);
+
+            return response(res, 200, "User successfully deleted", null);
         } catch(error) {
             next(error);
         }

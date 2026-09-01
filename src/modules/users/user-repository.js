@@ -95,6 +95,14 @@ class UserRepository {
             }
         });
     }
+
+    async deleteUser(id) {
+        await prisma.user.delete({
+            where: {
+                id
+            }
+        });
+    }
 }
 
 export default UserRepository;
