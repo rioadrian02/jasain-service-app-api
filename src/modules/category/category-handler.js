@@ -2,15 +2,18 @@ import InvariantError from "../../exceptions/InvariantError.js";
 import NotFoundError from "../../exceptions/NotFoundError.js";
 import response from "../../utils/response.js";
 import CategoryRepository from "./category-repository.js";
+import ServiceRepository from "../services/service-repository.js";
 
 class CategoryHandler {
     _categoryRepository;
 
     constructor() {
         this._categoryRepository = new CategoryRepository();
+        this._serviceRepository = new ServiceRepository();
 
         this.getCategories = this.getCategories.bind(this);
         this.getCategory = this.getCategory.bind(this);
+        this.getServicesByCategory = this.getServicesByCategory.bind(this);
         this.postCategory = this.postCategory.bind(this);
         this.putCategory = this.putCategory.bind(this);
         this.deleteCategory = this.deleteCategory.bind(this);
@@ -39,6 +42,28 @@ class CategoryHandler {
             }
 
             return response(res, 200, "", category);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async getServicesByCategory(req, res, next) {
+        try {
+            const { categoryId } = req.params;
+
+            // check apakah category memang ada
+            const isExists = await this._categoryRepository.findById(categoryId);
+
+            // jik atidak, throw not found
+            if(!isExists) {
+                throw new NotFoundError("Category Id not found!");
+            }
+
+            // cari services berdasarkan id category
+            const services = await this._serviceRepository.findByCategoryId(categoryId);
+
+            // kembalikan data
+            return response(res, 200, "", services);
         } catch(error) {
             next(error);
         }

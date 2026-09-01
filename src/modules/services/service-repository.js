@@ -16,6 +16,14 @@ class ServiceRepository {
         return category;
     }
 
+    async findByCategoryId(categoryId) {
+        return await prisma.service.findMany({
+            where: {
+                categoryId
+            }
+        });
+    }
+
     async addService(categoryId, name, description, price) {
         const service = await prisma.service.create({
             data: {

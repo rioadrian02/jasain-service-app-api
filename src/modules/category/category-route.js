@@ -8,6 +8,7 @@ const router = Router();
 
 router.get("", authentication, categoryHandler.getCategories);
 router.get("/:categoryId", authentication, categoryHandler.getCategory);
+router.get("/:categoryId/services", authentication, categoryHandler.getServicesByCategory);
 router.post("", authentication, validateBody(categoryPayloadSchema), categoryHandler.postCategory);
 router.put("/:categoryId", authentication, validateBody(categoryPayloadSchema), categoryHandler.putCategory);
 router.delete("/:categoryId", authentication, categoryHandler.deleteCategory);
