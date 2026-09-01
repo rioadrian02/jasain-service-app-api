@@ -2,6 +2,16 @@ import prisma from "../../config/prisma.js";
 import bcrypt from 'bcrypt';
 
 class UserRepository {
+    async getUsers() {
+        const user = await prisma.user.findMany({
+            omit: {
+                password: true,
+            }
+        });
+
+        return user;
+    }
+
     async findById(id) {
         const user = await prisma.user.findFirst({
             where:{
@@ -39,7 +49,7 @@ class UserRepository {
             return null;
         }
 
-        const { id, role, password: hashedPassword } = user;
+        const { id, role, password: hashedPassword, tokenVersion } = user;
 
         const isPasswordMatch = await bcrypt.compare(password, hashedPassword);
 
@@ -49,7 +59,8 @@ class UserRepository {
 
         return { 
             id,
-            role
+            role,
+            tokenVersion
         };
     }
 
@@ -70,6 +81,19 @@ class UserRepository {
             }
         });
         return user;
+    }
+
+    async revokeUserTokens(userId) {
+        await prisma.user.update({
+            where: {
+                id: userId
+            },
+            data: {
+                tokenVersion: {
+                    increment: 1
+                }
+            }
+        });
     }
 }
 

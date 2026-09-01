@@ -41,19 +41,20 @@ model Authentication {
 }
 
 model User {
-  id          String          @id @default(cuid())
-  name        String          @db.VarChar(256)
-  email       String          @unique @db.VarChar(256)
-  phone       String          @unique @db.VarChar(256)
-  password    String          @db.VarChar(256)
-  role        Role            
-  address     String?         @db.VarChar(500)
-  isActive    Boolean         @default(true) @map("is_active")
-  createdAt   DateTime        @default(now()) @map("created_at")
-  updatedAt   DateTime        @updatedAt @map("updated_at")
-
-  provider    Provider?
-  orders      Order[]
+  id               String          @id @default(cuid())
+  name             String          @db.VarChar(256)
+  email            String          @unique @db.VarChar(256)
+  phone            String          @unique @db.VarChar(256)
+  password         String          @db.VarChar(256)
+  role             Role            
+  address          String?         @db.VarChar(500)
+  isActive         Boolean         @default(true) @map("is_active")
+  tokenVersion     Int             @default(0) @map("token_version")
+  createdAt        DateTime        @default(now()) @map("created_at")
+  updatedAt        DateTime        @updatedAt @map("updated_at")
+    
+  provider         Provider?
+  orders           Order[]
   authentications  Authentication?
 
   @@map("users")

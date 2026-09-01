@@ -1,8 +1,11 @@
+import UserRepository from "../modules/users/user-repository.js";
 import TokenManager from "../security/TokenManager.js";
 import response from "../utils/response.js";
+import AuthenticationError from "../exceptions/AuthenticationError.js";
 
-const authentication = (req, res, next) => {
+const authentication = async (req, res, next) => {
     const tokenManager = new TokenManager();
+    const userRepository = new UserRepository();
 
     // dapatkan kode jwt user di header
     const { authorization } = req.headers;
@@ -18,6 +21,14 @@ const authentication = (req, res, next) => {
 
         // verifikasi kode jwt dan dptkn payload user berupa id dan role
         const user = tokenManager.verify(token);
+
+        const userData = await userRepository.findById(user.id);
+        
+        const userTokenVersion = userData.tokenVersion;
+
+        if (user.tokenVersion !== userTokenVersion) {
+            throw new AuthenticationError('Access token has been revoked');
+        }
 
         // simpan payload ke req.user
         req.user = user;

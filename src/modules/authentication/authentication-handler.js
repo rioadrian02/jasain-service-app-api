@@ -13,6 +13,7 @@ class AuthenticationHandler {
 
         this.login = this.login.bind(this);
         this.refreshAccessToken = this.refreshAccessToken.bind(this);
+        this.logout = this.logout.bind(this);
     }
 
     async login(req, res, next) {
@@ -70,6 +71,30 @@ class AuthenticationHandler {
             next(error);
         }
     }
+
+    async logout(req, res, next) {
+    try {
+        const { refreshToken } = req.body;
+
+        const payload = this._tokenManager.verifyRefreshToken(refreshToken);
+
+        const result = await this._authenticationRepository.checkAvailabilityToken(refreshToken);
+
+        if (!result) {
+            throw new NotFoundError('Refresh token not found!');
+        }
+
+        // Hapus refresh token
+        await this._authenticationRepository.deleteRefreshToken(refreshToken);
+
+        // Revoke semua access token user
+        await this._userRepository.revokeUserTokens(payload.id);
+
+        return response(res, 200, 'Logout success', null);
+    } catch (error) {
+        next(error);
+    }
+}
 }
 
 export default new AuthenticationHandler();

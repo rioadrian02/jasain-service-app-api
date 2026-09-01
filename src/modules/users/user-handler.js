@@ -10,19 +10,16 @@ class UserHandler {
     constructor() {
         this._userRepository = new UserRepository();
 
+        this.getUsers = this.getUsers.bind(this);
         this.getUser = this.getUser.bind(this);
         this.postUser = this.postUser.bind(this);
     }
 
     async getUsers(req, res, next) {
         try {
-            const user = await this._userRepository.getUsers;
+            const users = await this._userRepository.getUsers();
 
-            if(!user) {
-                throw new NotFoundError(`User was not found!`);
-            }
-
-            return response(res, 200, "User was found!", user);
+            return response(res, 200, "User was found!", users);
         } catch(error) {
             next(error);
         }

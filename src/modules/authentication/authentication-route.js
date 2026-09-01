@@ -7,6 +7,7 @@ const router = Router();
 
 router.post('', validateBody(loginPayloadSchema), authenticationHandler.login);
 router.put('', validateBody(refreshAccessTokenPayloadSchema), authenticationHandler.refreshAccessToken);
+router.delete('', validateBody(refreshAccessTokenPayloadSchema), authenticationHandler.logout);
 
 
 export default router;
