@@ -13,6 +13,7 @@ class UserHandler {
         this.getUsers = this.getUsers.bind(this);
         this.getUser = this.getUser.bind(this);
         this.postUser = this.postUser.bind(this);
+        this.putUser = this.putUser.bind(this);
         this.deleteUser = this.deleteUser.bind(this);
     }
 
@@ -44,7 +45,7 @@ class UserHandler {
 
     async postUser(req, res, next) {
         try {
-            const { name, email, phone, password, role, address } = req.validated;
+            const { name, email, phone, password, address } = req.validated;
 
             // cek apakah email sudah digunakan
             const isExist = await this._userRepository.verifyEmail(email);
@@ -58,10 +59,43 @@ class UserHandler {
             const hashedPassword = await bcrypt.hash(password, 10);
             
             // simpan user menggunakan hashed password
-            const user = await this._userRepository.createUser({ name, email, phone, password: hashedPassword, role, address: address ?? null});
+            const user = await this._userRepository.createUser({ name, email, phone, password: hashedPassword, address: address ?? null});
 
             return response(res, 201, "User successfully created", user);
         } catch(error) {
+            next(error);
+        }
+    }
+
+    async putUser(req, res, next) {
+        try {
+            const { id } = req.params;
+            const { name, email, phone, password, role, address, isActive } = req.validated;
+
+            // apakah user ada?
+            const isExist = await this._userRepository.findById(id);
+
+            // jika tidk, throw not found
+            if(!isExist) {
+                throw new NotFoundError("User not found!");
+            }
+
+           // handler
+            if (email) {
+                const isEmailExist = await this._userRepository.verifyEmail(email, id);
+                if (isEmailExist) {
+                    throw new InvariantError("This email was used by other user!");
+                }
+            }
+
+            const hashedPassword = password ? await bcrypt.hash(password, 10) : undefined;
+
+            // update user
+            const user = await this._userRepository.updateUser(id, name, email, phone, hashedPassword, role, address, isActive);
+
+            // kembalikan user id
+            return response(res, 200, "User update successfully", user);
+        } catch (error) {
             next(error);
         }
     }

@@ -25,14 +25,13 @@ class UserRepository {
         return user;
     }
 
-    async verifyEmail(email) {
+    async verifyEmail(email, excludeId = null) {
         const user = await prisma.user.findFirst({
-            where:{
-                email
+            where: {
+                email,
+                ...(excludeId && { id: { not: excludeId } })
             },
-            select: {
-                id: true
-            }
+            select: { id: true }
         });
 
         return user;
@@ -64,14 +63,13 @@ class UserRepository {
         };
     }
 
-    async createUser({ name, email, phone, password, role, address }) {
+    async createUser({ name, email, phone, password, address }) {
         const user = await prisma.user.create({
             data: {
                 name,
                 email,
                 phone,
                 password,
-                role,
                 address
             },
             select: {
@@ -93,6 +91,26 @@ class UserRepository {
                     increment: 1
                 }
             }
+        });
+    }
+
+    async updateUser(id, name, email, phone, password, role, address, isActive) {
+        return await prisma.user.update({
+            where: {
+                id
+            },
+            data: {
+                name,
+                email,
+                phone,
+                password,
+                role,
+                address,
+                isActive
+            },
+            omit: {
+            password: true,
+        }
         });
     }
 
