@@ -48,7 +48,7 @@ class ServiceHandler {
 
     async postServices(req, res, next) {
         try {
-            const { categoryId, name, description, price } = req.validated;
+            const { categoryId, name, description  } = req.validated;
 
             // validasi category ID apakah ada
             const isCategoryExist = await this._categoryRepository.findById(categoryId);
@@ -58,7 +58,7 @@ class ServiceHandler {
                 throw new NotFoundError("Category id not found");
             }
             // kalau ada simpan dta
-            const service = await this._serviceRepository.addService(categoryId, name, description, price);
+            const service = await this._serviceRepository.addService(categoryId, name, description );
 
             // return
             return response(res, 201, "Service successfully created!", service);
@@ -70,7 +70,7 @@ class ServiceHandler {
     async putService(req, res, next) {
         try {
             const { serviceId } = req.params; 
-            const { categoryId, name, description, price, isActive } = req.validated;
+            const { categoryId, name, description, isActive } = req.validated;
 
             // validasi category ID apakah ada
             const isServiceExist = await this._serviceRepository.findById(serviceId);
@@ -88,7 +88,7 @@ class ServiceHandler {
             }
 
             // kalau ada simpan dta
-            const service = await this._serviceRepository.editService(serviceId, categoryId, name, description, price, isActive);
+            const service = await this._serviceRepository.editService(serviceId, categoryId, name, description, isActive);
 
             // return
             return response(res, 201, "Service successfully created!", service);

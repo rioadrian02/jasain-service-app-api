@@ -24,13 +24,12 @@ class ServiceRepository {
         });
     }
 
-    async addService(categoryId, name, description, price) {
+    async addService(categoryId, name, description ) {
         const service = await prisma.service.create({
             data: {
                 categoryId,
                 name,
-                description,
-                price
+                description
             },
             select: {
                 id: true
@@ -40,7 +39,7 @@ class ServiceRepository {
         return service;
     }
 
-    async editService(serviceId, categoryId, name, description, price, isActive) {
+    async editService(serviceId, categoryId, name, description, isActive) {
         const service = await prisma.service.update({
             where: {
                 id: serviceId
@@ -49,7 +48,6 @@ class ServiceRepository {
                 categoryId,
                 name,
                 description,
-                price,
                 isActive
             }
         });

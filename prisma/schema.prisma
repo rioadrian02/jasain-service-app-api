@@ -98,7 +98,6 @@ model Service {
   categoryId          String?             @db.VarChar(256)
   name                String              @unique @db.VarChar(256)
   description         String?             @db.Text
-  price               Decimal             @db.Decimal(10,2)
   isActive            Boolean             @default(true) @map("is_active")
   createdAt           DateTime            @default(now()) @map("created_at")
   updatedAt           DateTime            @updatedAt @map("updated_at")
@@ -114,6 +113,7 @@ model ProviderService {
   id                  String              @id @default(cuid())
   providerId          String              @map("provider_id")
   serviceId           String              @map("service_id")
+  price               Decimal             @db.Decimal(10,2)
   createdAt           DateTime            @default(now()) @map("created_at")
   updatedAt           DateTime            @updatedAt @map("updated_at")
 
