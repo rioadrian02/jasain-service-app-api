@@ -63,13 +63,14 @@ class UserRepository {
         };
     }
 
-    async createUser({ name, email, phone, password, address }) {
+    async createUser({ name, email, phone, password, role, address }) {
         const user = await prisma.user.create({
             data: {
                 name,
                 email,
                 phone,
                 password,
+                role,
                 address
             },
             select: {

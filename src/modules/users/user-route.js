@@ -8,7 +8,8 @@ const router = Router();
 
 router.get("", authentication, userHandler.getUsers);
 router.get("/:id", authentication, userHandler.getUser);
-router.post("", validateBody(userPostPayloadSchema), userHandler.postUser);
+router.post("/customer/register", validateBody(userPostPayloadSchema), userHandler.postCustomer);
+router.post("/provider/register", validateBody(userPostPayloadSchema), userHandler.postProvider);
 router.put("/:id", authentication, validateBody(userPutPayloadSchema), userHandler.putUser);
 router.delete("/:id", authentication, userHandler.deleteUser);
 
