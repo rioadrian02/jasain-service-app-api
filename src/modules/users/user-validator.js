@@ -14,10 +14,18 @@ const userProviderPostPayloadSchema = Joi.object({
     email: Joi.string().max(256).required(),
     phone: Joi.string().max(256).required(),
     password: Joi.string().min(8).max(256).required(),
-    role: Joi.string().valid("provider"),
     address: Joi.string().max(500),
-    serviceId: Joi.string().required(),
     businessName: Joi.string().max(256).required(),
+    description: Joi.string().max(1000),
+    services: Joi.array()
+        .items(
+            Joi.object({
+                serviceId: Joi.string().required(),
+                price: Joi.number().precision(2).max(99999999.99).required(),
+            })
+        )
+        .min(1)
+        .required(),
 });
 
 const userPutPayloadSchema = Joi.object({
@@ -30,4 +38,4 @@ const userPutPayloadSchema = Joi.object({
     isActive: Joi.boolean()
 });
 
-export { userPostPayloadSchema, userPutPayloadSchema }
+export { userPostPayloadSchema, userPutPayloadSchema, userProviderPostPayloadSchema }
