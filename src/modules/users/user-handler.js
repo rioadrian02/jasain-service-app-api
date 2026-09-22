@@ -3,6 +3,7 @@ import UserRepository from "./user-repository.js";
 import InvariantError from "../../exceptions/InvariantError.js";
 import NotFoundError from "../../exceptions/NotFoundError.js";
 import bcrypt from "bcrypt";
+import AuthorizationError from "../../exceptions/AuthorizationError.js";
 
 class UserHandler {
     _userRepository;
@@ -45,7 +46,7 @@ class UserHandler {
 
     async postCustomer(req, res, next) {
         try {
-            const { name, email, phone, password, role, address } = req.validated;
+            const { name, email, phone, password, address } = req.validated;
 
             // cek apakah email sudah digunakan
             const isExist = await this._userRepository.verifyEmail(email);
@@ -69,7 +70,7 @@ class UserHandler {
 
     async postProvider(req, res, next) {
         try {
-            const { name, email, phone, password, role, address, } = req.validated;
+            const { name, email, phone, password, address, } = req.validated;
 
         } catch(error) {
             next(error);
@@ -87,6 +88,10 @@ class UserHandler {
             // jika tidk, throw not found
             if(!isExist) {
                 throw new NotFoundError("User not found!");
+            }
+
+            if(req.user.id !== id && req.user.role !== 'admin') {
+                throw new AuthorizationError("Forbidden")
             }
 
            // handler

@@ -8,8 +8,8 @@ const router = Router();
 
 router.get('', authentication, serviceHandler.getServices);
 router.get('/:serviceId', authentication, serviceHandler.getService);
-router.post('', authentication, validateBody(servicePayloadSchema), serviceHandler.postServices);
-router.put('/:serviceId', authentication, validateBody(servicePayloadSchema), serviceHandler.putService);
-router.delete('/:serviceId', authentication, serviceHandler.deleteService);
+router.post('', authentication, authorization(["admin"]), validateBody(servicePayloadSchema), serviceHandler.postServices);
+router.put('/:serviceId', authentication, authorization(["admin"]), validateBody(servicePayloadSchema), serviceHandler.putService);
+router.delete('/:serviceId', authentication, authorization(["admin"]), serviceHandler.deleteService);
 
 export default router;
