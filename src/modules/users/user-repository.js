@@ -133,51 +133,6 @@ class UserRepository {
 
         return services.map((service) => service.id);
     }
-
-    async createProviderUser({ name, email, phone, password, address, businessName, description, services }) {
-        return await prisma.$transaction(async (tx) => {
-            const user = await tx.user.create({
-                data: {
-                    name,
-                    email,
-                    phone,
-                    password,
-                    role: "provider",
-                    address: address ?? null,
-                },
-                select: {
-                    id: true,
-                    name: true,
-                    email: true,
-                    phone: true,
-                    role: true,
-                    address: true,
-                }
-            });
-
-            const provider = await tx.provider.create({
-                data: {
-                    userId: user.id,
-                    businessName,
-                    description: description ?? null,
-                }
-            });
-
-            const providerServices = await Promise.all(
-                services.map((service) =>
-                    tx.providerService.create({
-                        data: {
-                            providerId: provider.id,
-                            serviceId: service.serviceId,
-                            price: service.price,
-                        }
-                    })
-                )
-            );
-
-            return { user, provider, providerServices };
-        });
-    }
 }
 
 export default UserRepository;
