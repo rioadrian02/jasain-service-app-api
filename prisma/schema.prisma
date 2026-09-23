@@ -23,7 +23,7 @@ enum PricingType {
   quote_based
 }
 
-enum FullfillmentType {
+enum FulfillmentType {
   on_site
   pickup_delivery
 }
@@ -43,6 +43,13 @@ enum OrderStatus {
   rejected
   cancelled
   expired
+}
+
+enum PaymentStatus {
+  unpaid
+  paid
+  refunded
+  failed
 }
 
 enum PaymentGatewayStatus {
