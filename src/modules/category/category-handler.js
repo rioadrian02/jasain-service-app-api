@@ -71,7 +71,7 @@ class CategoryHandler {
 
     async postCategory(req, res, next) {
         try {
-            const { name, description } = req.validated;
+            const { name, description, pricingType, fulfillmentType, comissionRate } = req.validated;
 
             const isExists = await this._categoryRepository.verifyCategory(name);
 
@@ -79,7 +79,7 @@ class CategoryHandler {
                 throw new  InvariantError("This category is exist");
             }
 
-            const categoryId = await this._categoryRepository.addCategory(name, description);
+            const categoryId = await this._categoryRepository.addCategory(name, description, pricingType, fulfillmentType, comissionRate);
 
             return response(res, 201, "Category successfully added", categoryId);
         } catch(error) {

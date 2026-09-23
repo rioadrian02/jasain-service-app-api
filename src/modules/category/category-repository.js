@@ -30,11 +30,14 @@ class CategoryRepository {
         return category;
     }
 
-    async addCategory(name, description) {
+    async addCategory(name, description, pricingType, fulfillmentType, comissionRate) {
         const category = await prisma.category.create({
             data: {
                 name,
-                description
+                description,
+                pricingType,
+                fulfillmentType,
+                comissionRate
             },
             select: {
                 id: true
