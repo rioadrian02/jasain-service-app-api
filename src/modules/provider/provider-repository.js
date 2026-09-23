@@ -8,6 +8,14 @@ class ProviderRepository {
             }
         });
     }
+
+    async findByUserId(userId) {
+    return await prisma.provider.findFirst({
+        where: {
+            userId
+        }
+    });
+}
 }
 
 export default ProviderRepository;

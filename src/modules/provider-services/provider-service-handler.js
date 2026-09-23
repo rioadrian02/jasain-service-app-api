@@ -1,4 +1,5 @@
 import NotFoundError from "../../exceptions/NotFoundError.js";
+import AuthorizationError from "../../exceptions/AuthorizationError.js";
 import response from "../../utils/response.js";
 import ProviderServicesRepository from "./provider-service-repository.js";
 import ProviderRepository from "../provider/provider-repository.js";
@@ -15,14 +16,12 @@ class ProviderServicesHandler {
 
     async postProviderService(req, res, next) {
         try {
-            const { providerId, serviceId, price  } = req.validated;
+            const { serviceId, price } = req.validated;
 
-            // validasi category ID apakah ada
-            const isProviderExist = await this._providerRepository.findById(providerId);
+            const provider = await this._providerRepository.findByUserId(req.user.id);
 
-            // kalau tidak, return error
-            if(!isProviderExist) {
-                throw new NotFoundError("Provider id not found");
+            if(!provider) {
+                throw new NotFoundError("Provider profile not found. Please complete your provider profile first.");
             }
 
             const isServiceExist = await this._serviceRepository.findById(serviceId);
@@ -31,10 +30,8 @@ class ProviderServicesHandler {
                 throw new NotFoundError("Service id not found");
             }
 
-            // kalau ada simpan dta
-            const data = await this._providerServicesRepository.addProviderService(providerId, serviceId, price );
+            const data = await this._providerServicesRepository.addProviderService(provider.id, serviceId, price);
 
-            // return
             return response(res, 201, "Service successfully created!", data);
         } catch(error) {
             next(error)
