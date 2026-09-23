@@ -5,7 +5,7 @@ class ProviderHandler {
     constructor() {
         this._providerRepository = new ProviderRepository;
 
-        
+        this.postProvider = this.postProvider.bind(this);
     }
 
     async postProvider(req, res, next) {
