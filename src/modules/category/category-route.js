@@ -14,5 +14,4 @@ router.post("", authentication, authorization(["admin"]), validateBody(categoryP
 router.put("/:categoryId", authentication, authorization(["admin"]), validateBody(categoryPayloadSchema), categoryHandler.putCategory);
 router.delete("/:categoryId", authentication, authorization(["admin"]), categoryHandler.deleteCategory);
 
-
 export default router;
