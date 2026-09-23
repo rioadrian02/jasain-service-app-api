@@ -1,6 +1,27 @@
 import prisma from "../../config/prisma.js";
 
 class ProviderRepository {
+    async addProvider({ userId, businessName, description, address, latitude, longitude, serviceRadiusKm, operatingHoursStart, operatingHoursEnd }) {
+        const id = await prisma.provider.create({
+            data: {
+                userId,
+                businessName,
+                description,
+                address,
+                latitude,
+                longitude,
+                serviceRadiusKm,
+                operatingHoursStart,
+                operatingHoursEnd
+            },
+            select : {
+                id: true
+            }
+        });
+
+        return id;
+    }
+
     async findById(id) {
         return await prisma.provider.findFirst({
             where: {
