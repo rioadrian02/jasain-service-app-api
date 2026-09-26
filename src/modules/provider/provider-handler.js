@@ -1,12 +1,15 @@
 import response from "../../utils/response.js";
 import ProviderRepository from "./provider-repository.js";
 import InvariantError from "../../exceptions/InvariantError.js";
+import NotFoundError from "../../exceptions/NotFoundError.js";
 
 class ProviderHandler {
     constructor() {
         this._providerRepository = new ProviderRepository;
 
         this.postProvider = this.postProvider.bind(this);
+        this.getMe = this.getMe.bind(this);
+        this.getById = this.getById.bind(this);
     }
 
     async postProvider(req, res, next) {
@@ -47,6 +50,38 @@ class ProviderHandler {
             });
 
             return response(res, 201, "Provider data successfully added!", providerId);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async getMe(req, res, next) {
+        try {
+            const { id } = req.user;
+
+            const provider = await this._providerRepository.findByUserId(id);
+
+            if(!provider) {
+                throw new NotFoundError("You don't have a provider profile yet");
+            }
+
+            return response(res, 200, "", provider);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async getById(req, res, next) {
+        try {
+            const { id } = req.params;
+
+            const provider = await this._providerRepository.findById(id);
+
+            if(!provider) {
+                throw new NotFoundError("Provider not found");
+            }
+
+            return response(res, 200, "", provider);
         } catch(error) {
             next(error);
         }

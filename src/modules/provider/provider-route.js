@@ -8,5 +8,7 @@ import providerHandler from "./provider-handler.js";
 const router = Router();
 
 router.post('', authentication, authorization(["provider"]), validateBody(providerPostPayloadSchema), providerHandler.postProvider);
+router.get('/me', authentication, authorization(["provider"]), providerHandler.getMe);
+router.get('/:id', authentication, providerHandler.getById);
 
 export default router;
