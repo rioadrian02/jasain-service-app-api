@@ -10,6 +10,7 @@ class ProviderHandler {
         this.postProvider = this.postProvider.bind(this);
         this.getMe = this.getMe.bind(this);
         this.getById = this.getById.bind(this);
+        this.patchMe = this.patchMe.bind(this);
     }
 
     async postProvider(req, res, next) {
@@ -82,6 +83,36 @@ class ProviderHandler {
             }
 
             return response(res, 200, "", provider);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async patchMe(req, res, next) {
+        try {
+            const { id } = req.user;
+
+            const {
+                businessName,
+                description,
+                address,
+                latitude,
+                longitude,
+                serviceRadiusKm,
+                operatingHoursStart,
+                operatingHoursEnd,
+                isOpen
+            } = req.validated;
+
+            const provider = await this._providerRepository.findByUserId(id);
+
+            if(!provider) {
+                throw new NotFoundError("You don't have a provider profile yet")
+            }
+
+            const newProvider = await this._providerRepository.updateProvider(provider.id, { businessName, description, address, latitude, longitude, serviceRadiusKm, operatingHoursStart, operatingHoursEnd, isOpen });
+
+            return response(res, 200, "Provider profile successfully updated!", newProvider);
         } catch(error) {
             next(error);
         }

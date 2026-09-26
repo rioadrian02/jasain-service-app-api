@@ -15,6 +15,23 @@ const providerPostPayloadSchema =Joi.object({
     }),
 });
 
+const providerPatchPayloadSchema = Joi.object({
+  businessName: Joi.string().max(256),
+  description: Joi.string(),
+  address: Joi.string().max(500),
+  latitude: Joi.number().min(-90).max(90),
+  longitude: Joi.number().min(-180).max(180),
+  serviceRadiusKm: Joi.number(),
+  operatingHoursStart: Joi.string().regex(/^(0[1-9]|1[0-2]):[0-5]\d\s?(AM|PM|am|pm)$/).messages({
+    'string.pattern.base': 'Time Format Must Be hh:mm AM/PM (contoh: 02:30 PM)'
+  }),
+  operatingHoursEnd: Joi.string().regex(/^(0[1-9]|1[0-2]):[0-5]\d\s?(AM|PM|am|pm)$/).messages({
+    'string.pattern.base': 'Time Format Must Be hh:mm AM/PM (contoh: 02:30 PM)'
+  }),
+  isOpen: Joi.boolean()
+});
+
 export {
-    providerPostPayloadSchema
+    providerPostPayloadSchema,
+    providerPatchPayloadSchema
 }

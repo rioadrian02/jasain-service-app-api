@@ -31,12 +31,31 @@ class ProviderRepository {
     }
 
     async findByUserId(userId) {
-    return await prisma.provider.findFirst({
-        where: {
-            userId
-        }
-    });
-}
+        return await prisma.provider.findFirst({
+            where: {
+                userId
+            }
+        });
+    }
+
+    async updateProvider(id, { businessName, description, address, latitude, longitude, serviceRadiusKm, operatingHoursStart, operatingHoursEnd, isOpen }) {
+        return await prisma.provider.update({
+            where: {
+                id
+            },
+            data: {
+                businessName,
+                description,
+                address,
+                latitude,
+                longitude,
+                serviceRadiusKm,
+                operatingHoursStart,
+                operatingHoursEnd,
+                isOpen
+            }
+        });
+    }
 }
 
 export default ProviderRepository;
