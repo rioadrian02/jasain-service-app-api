@@ -20,7 +20,7 @@ const validateQuery = (schema) => (req, res, next) => {
 
     if(error) return next(error);
 
-    req.validated = value;
+    req.validatedQuery = value;
     next();
 }
 

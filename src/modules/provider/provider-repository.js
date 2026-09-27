@@ -56,6 +56,44 @@ class ProviderRepository {
             }
         });
     }
+
+    async findNearbyProvidersByService(serviceId, customerLat, customerLong) {
+        const providers = await prisma.$queryRaw`
+        SELECT 
+            p.id,
+            p.business_name AS "businessName",
+            p.address,
+            p.latitude,
+            p.longitude,
+            p.rating_average AS "ratingAverage",
+            p.rating_count AS "ratingCount",
+            ps.price,
+            (
+                6371 * acos(
+                    cos(radians(${customerLat})) * cos(radians(p.latitude)) *
+                    cos(radians(p.longitude) - radians(${customerLng})) +
+                    sin(radians(${customerLat})) * sin(radians(p.latitude))
+                )
+            ) AS "distanceKm"
+        FROM providers p
+        INNER JOIN provider_services ps ON ps.provider_id = p.id
+        WHERE 
+            ps.service_id = ${serviceId}
+            AND ps.is_active = true
+            AND p.is_approved = true
+            AND p.is_open = true
+        HAVING (
+            6371 * acos(
+                cos(radians(${customerLat})) * cos(radians(p.latitude)) *
+                cos(radians(p.longitude) - radians(${customerLng})) +
+                sin(radians(${customerLat})) * sin(radians(p.latitude))
+            )
+        ) <= p.service_radius_km
+        ORDER BY "distanceKm" ASC
+        `;
+
+        return providers;
+    }
 }
 
 export default ProviderRepository;

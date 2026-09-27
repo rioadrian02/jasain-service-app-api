@@ -117,6 +117,20 @@ class ProviderHandler {
             next(error);
         }
     }
+
+    async searchNearby(req, res, next) {
+        try {
+            const { serviceId, latitude, longitude } = req.validatedQuery;
+
+            const providers = await this._providerRepository.findNearbyProvidersByService(
+                serviceId, latitude, longitude
+            );
+
+            return response(res, 200, "", providers);
+        } catch(error) {
+            next(error);
+        }
+    }
 }
 
 export default new ProviderHandler();
