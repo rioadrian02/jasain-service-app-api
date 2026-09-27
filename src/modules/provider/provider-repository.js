@@ -57,7 +57,7 @@ class ProviderRepository {
         });
     }
 
-    async findNearbyProvidersByService(serviceId, customerLat, customerLong) {
+    async findNearbyProvidersByService(serviceId, customerLat, customerLng) {
         const providers = await prisma.$queryRaw`
         SELECT 
             p.id,

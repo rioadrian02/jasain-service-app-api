@@ -7,7 +7,8 @@ const errorHandler = (err, req, res, next) => {
     }
 
     if(err.isJoi) {
-        return response(res, 400, err.details[0].message, undefined);
+        const messages = err.details.map(d => d.message).join(', ');
+        return response(res, 400, messages, undefined);
     }
 
     const status = err.statusCode || err.status || 500;
