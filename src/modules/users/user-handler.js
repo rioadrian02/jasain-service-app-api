@@ -14,7 +14,7 @@ class UserHandler {
         this.getUsers = this.getUsers.bind(this);
         this.getUser = this.getUser.bind(this);
         this.postCustomer = this.postCustomer.bind(this);
-        this.postCustomer = this.postCustomer.bind(this);
+        this.postProvider = this.postProvider.bind(this);
         this.putUser = this.putUser.bind(this);
         this.deleteUser = this.deleteUser.bind(this);
     }
