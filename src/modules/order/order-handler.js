@@ -1,9 +1,11 @@
 import OrderRepository from "./order-repository.js";
 import ProviderRepository from "../provider/provider-repository.js";
 import generateOrderNumber from "../../utils/generateOrderNumber.js";
-import NotFoundError from "../../exceptions/NotFoundError";
-import { response } from "express";
+import NotFoundError from "../../exceptions/NotFoundError.js";
+import response from "../../utils/response.js";
 import InvariantError from "../../exceptions/InvariantError.js";
+import AuthorizationError from "../../exceptions/AuthorizationError.js";
+
 
 class OrderHandler {
     constructor() {
@@ -12,13 +14,73 @@ class OrderHandler {
 
         this.postOrder = this.postOrder.bind(this);
         this.getMyOrders = this.getMyOrders.bind(this);
+        this.getOrdersByProvider = this.getOrdersByProvider.bind(this);
+        this.getOrders = this.getOrders.bind(this);
+    }
+
+    async getOrders(req, res, next) {
+        try {
+            const orders = await this._orderRepository.getOrders();
+
+            return response(res, 200, "", orders);
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async getOrder(req, res, next) {
+        try {
+            const { id, role } = req.user;
+
+            const orderId = req.params.id;
+
+            // ambil order berdsarkan id
+            const order = await this._orderRepository.findById(orderId);
+
+            // cek apakah order ada
+            if(!order) {
+                throw new NotFoundError("Order not found!");
+            }
+
+            // cek apakah customer id sama dengan id user login
+            const isOwner = order.customerId === id;
+
+            // cek apakah provider id sama dengan id user login
+            const isProvider = order.provider.userId === id;
+
+            // cek apakah user memiliki role admin
+            const isAdmin = role === 'admin';
+
+            // batasi kalau tidak ketiganya
+            if(!isOwner && !isProvider && !isAdmin) {
+                throw new AuthorizationError("Forbidden");
+            }
+
+            // kembalikan response
+            return response(res, 200, "", order);
+        } catch(error) {
+            next(error);
+        }
     }
 
     async getMyOrders(req, res, next) {
         try {
             const customerId = req.user.id;
 
-            const orders = await this._orderRepository.getOrdersByCustomer(customerId);
+            const orders = await this._orderRepository.getOrdersByCustomerId(customerId);
+
+            return response(res, 200, "", orders);
+
+        } catch(error) {
+            next(error);
+        }
+    }
+
+    async getOrdersByProvider(req, res, next) {
+        try {
+            const providerId = req.user.id;
+
+            const orders = await this._orderRepository.getOrdersByProviderId(providerId);
 
             return response(res, 200, "", orders);
 
