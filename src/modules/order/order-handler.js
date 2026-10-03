@@ -11,6 +11,20 @@ class OrderHandler {
         this._providerRepository = new ProviderRepository();
 
         this.postOrder = this.postOrder.bind(this);
+        this.getMyOrders = this.getMyOrders.bind(this);
+    }
+
+    async getMyOrders(req, res, next) {
+        try {
+            const customerId = req.user.id;
+
+            const orders = await this._orderRepository.getOrdersByCustomer(customerId);
+
+            return response(res, 200, "", orders);
+
+        } catch(error) {
+            next(error);
+        }
     }
 
     async postOrder(req, res, next) {
