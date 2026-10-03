@@ -1,11 +1,15 @@
 import OrderRepository from "./order-repository.js";
+import ProviderRepository from "../provider/provider-repository.js";
 import generateOrderNumber from "../../utils/generateOrderNumber.js";
 import NotFoundError from "../../exceptions/NotFoundError";
 import { response } from "express";
+import InvariantError from "../../exceptions/InvariantError.js";
 
 class OrderHandler {
     constructor() {
         this._orderRepository = new OrderRepository();
+        this._providerRepository = new ProviderRepository();
+
         this.postOrder = this.postOrder.bind(this);
     }
 
@@ -15,11 +19,26 @@ class OrderHandler {
 
             const { providerId, serviceId, orderType, scheduleAt, address, latitude, longitude, quantity, notes } = req.validated;
 
+            const provider = await this._providerRepository.findById(providerId);
+
+            if(!provider) {
+                throw new NotFoundError("Provider not found")
+            }
+
+            if(!provider.isApproved) {
+                throw new InvariantError("This provider is not yet approved");
+            }
+
+            if(!provider.isOpen) {
+                throw new InvariantError("This provider is currently closed");
+            }
+
            const providerService = await this._orderRepository.findProviderServiceDetail(providerId, serviceId);
 
            if(!providerService) {
             throw new NotFoundError("This provider does not offer the selected service");
            }
+           
 
            const { price, service } = providerService;
            const { category } = service;
